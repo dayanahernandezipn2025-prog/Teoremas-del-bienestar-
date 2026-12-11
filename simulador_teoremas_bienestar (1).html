@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio interactivo · Teoremas del Bienestar</title>
+<style>
+:root{--ink:#243047;--muted:#65718a;--bg:#f4f6fb;--card:#fff;--blue:#3976d5;--coral:#e47b66;--line:#dce2ee;--green:#23866a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#21365c,#416eaa);color:white;padding:30px 5vw 28px}
+header .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.12;margin:8px 0}
+header p{max-width:760px;margin:10px 0 0;color:#e8efff}
+main{max-width:1200px;margin:24px auto;padding:0 18px 50px}
+.grid{display:grid;grid-template-columns:minmax(280px,350px) 1fr;gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 18px #263c6410}
+.card h2{font-size:18px;margin:0 0 14px}.card h3{font-size:15px;margin:18px 0 8px}
+.control{margin:14px 0}.control label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:13px}
+.control output{color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;appearance:none;height:8px;border-radius:20px;background:linear-gradient(90deg,#3976d5,#9bb9ed);margin:13px 0 5px;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:23px;height:23px;border-radius:50%;background:#fff;border:3px solid #3976d5;box-shadow:0 1px 5px #1d355766}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #3976d5;box-shadow:0 1px 5px #1d355766}
+.control{padding:8px 10px 5px;background:#f7f9fd;border:1px solid #e3e9f3;border-radius:11px}
+.control label{font-size:13px}
+.control output{font-size:14px;font-weight:800;background:#eaf0fb;padding:2px 7px;border-radius:7px;min-width:42px;text-align:center}
+
+.hint{font-size:12px;color:var(--muted);margin:2px 0 0}
+.agent{padding:12px;border-radius:12px;background:#f7f9fd;margin:10px 0}
+.agent strong{display:flex;align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.metric{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:12px}
+.metric small{display:block;color:var(--muted);font-size:11px}.metric b{font-size:20px;font-variant-numeric:tabular-nums}
+svg{width:100%;height:auto;display:block;background:#fbfcff;border:1px solid var(--line);border-radius:12px;touch-action:none;user-select:none}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0}
+.legend span{display:flex;align-items:center;gap:6px}
+.note{border-left:3px solid var(--blue);padding:10px 12px;background:#f2f6ff;border-radius:0 9px 9px 0;margin:12px 0;font-size:13px}
+.theorems{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.theorem{border-top:4px solid var(--blue)}.theorem:nth-child(2){border-color:var(--coral)}
+.theorem p{margin:8px 0;color:#4c5870;font-size:14px}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#edf2fb;color:#345b9a;font-size:11px;font-weight:700}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
+button{border:0;background:#eaf0fb;color:#315b9d;border-radius:9px;padding:8px 12px;font-weight:650;cursor:pointer}
+button:hover{background:#dce8fb}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.theorems{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Microeconomía · simulador</div>
+ <h1>Teoremas del Bienestar</h1>
+ <p>Explora cómo las preferencias, las dotaciones iniciales y la asignación de bienes afectan el intercambio entre dos agentes. Mueve los controles y observa cómo cambia la Caja de Edgeworth.</p>
+</header>
+<main>
+ <div class="grid">
+  <section class="card">
+   <h2>1. Variables que puedes mover</h2>
+   <p class="hint">Desliza las barritas como un control de volumen. La gráfica se actualiza al instante, sin presionar botones.</p>
+   <div class="agent">
+    <strong><i class="dot" style="background:#3976d5"></i> Agente A</strong>
+    <div class="control"><label for="alpha">Preferencia por X (α) <output id="alphaVal">0.60</output></label><input id="alpha" type="range" min=".1" max=".9" step=".05" value=".6"></div>
+    <div class="control"><label for="ax">Dotación inicial de X <output id="axVal">6</output></label><input id="ax" type="range" min="0" max="10" step=".5" value="6"></div>
+    <div class="control"><label for="ay">Dotación inicial de Y <output id="ayVal">3</output></label><input id="ay" type="range" min="0" max="10" step=".5" value="3"></div>
+   </div>
+   <div class="agent">
+    <strong><i class="dot" style="background:#e47b66"></i> Agente B</strong>
+    <div class="control"><label for="beta">Preferencia por X (β) <output id="betaVal">0.40</output></label><input id="beta" type="range" min=".1" max=".9" step=".05" value=".4"></div>
+    <div class="control"><label for="efficientPos">Posición sobre la curva eficiente <output id="efficientPosVal">6</output></label><input id="efficientPos" type="range" min=".5" max="9.5" step=".1" value="6"></div>
+   </div>
+   <h3>Recursos totales de la economía</h3>
+   <div class="control"><label for="totalX">Bien X total <output id="totalXVal">10</output></label><input id="totalX" type="range" min="5" max="20" step="1" value="10"></div>
+   <div class="control"><label for="totalY">Bien Y total <output id="totalYVal">10</output></label><input id="totalY" type="range" min="5" max="20" step="1" value="10"></div>
+   <div class="note">La dotación de B se calcula como el total disponible menos la dotación de A. Si cambias los recursos totales, también cambia el tamaño de la caja.</div>
+   <button id="reset">Restablecer valores</button>
+  </section>
+  <section class="card">
+   <h2>2. Observa cómo se mueve la asignación</h2>
+   <div class="metrics">
+    <div class="metric"><small>Bien X total</small><b id="mx">10</b></div>
+    <div class="metric"><small>Bien Y total</small><b id="my">10</b></div>
+    <div class="metric"><small>Dotación de B (X, Y)</small><b id="mb" style="font-size:16px">(4, 7)</b></div>
+   </div>
+   <svg id="edgeworth" viewBox="0 0 660 500" role="img" aria-label="Caja de Edgeworth interactiva con dotación inicial y asignación eficiente ilustrativa">
+    <defs><pattern id="gridlines" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="#e8edf5" stroke-width="1"/></pattern></defs>
+    <rect x="65" y="35" width="540" height="390" fill="url(#gridlines)" stroke="#35445e" stroke-width="2"/>
+    <g id="plot"></g>
+   </svg>
+   <div class="legend">
+    <span><i class="dot" style="background:#3976d5"></i> Dotación inicial</span>
+    <span><i class="dot" style="background:#e47b66"></i> Asignación de B (origen opuesto)</span>
+    <span><i class="dot" style="background:#23866a"></i> Curva de contrato</span><span><i class="dot" style="background:#e47b66"></i> Curva de indiferencia de B</span><span><i class="dot" style="background:#3976d5"></i> Curva de indiferencia de A</span>
+   </div>
+   <div class="note" id="description" aria-live="polite">Desliza cualquier control para ver cómo se mueven las curvas en tiempo real.</div>
+   <p class="hint">Lectura: A mide X de izquierda a derecha y Y de abajo hacia arriba. Para B, el origen está en la esquina superior derecha. La curva verde cambia al modificar las preferencias. Puedes arrastrar el punto azul para mover la dotación inicial y el punto verde para elegir otra asignación eficiente sobre la curva.</p>
+  </section>
+ </div>
+ <div class="theorems">
+  <article class="card theorem">
+   <span class="pill">Primer teorema</span>
+   <h2>Todo equilibrio competitivo es Pareto eficiente</h2>
+   <p>Con mercados competitivos y los supuestos del modelo (entre ellos, consumidores que optimizan y ausencia de fallas de mercado), una asignación de equilibrio no permite mejorar a alguien sin perjudicar a otra persona.</p>
+   <p><b>Qué observar:</b> cuando las tasas marginales de sustitución de los agentes son iguales, no hay ganancias adicionales del intercambio en el margen. La curva verde ilustra esa condición en este modelo.</p>
+  </article>
+  <article class="card theorem">
+   <span class="pill">Segundo teorema</span>
+   <h2>Una asignación eficiente puede descentralizarse</h2>
+   <p>Bajo supuestos adicionales, como preferencias convexas, cualquier asignación Pareto eficiente puede alcanzarse como un equilibrio competitivo si primero se redistribuyen adecuadamente las dotaciones iniciales mediante transferencias de suma fija.</p>
+   <p><b>Qué observar:</b> cambiar las dotaciones iniciales modifica quién posee los recursos al comienzo. La redistribución puede cambiar el resultado distributivo sin abandonar el mecanismo de mercado.</p>
+  </article>
+ </div>
+ <section class="card" style="margin-top:18px">
+  <h2>3. Descripción general del modelo</h2>
+  <p>Este sitio usa una economía de intercambio puro: existen dos agentes, dos bienes y una cantidad total fija de cada bien. Las preferencias se representan mediante funciones Cobb-Douglas: para A, <b>U<sub>A</sub> = X<sub>A</sub><sup>α</sup>Y<sub>A</sub><sup>1−α</sup></b>; para B, <b>U<sub>B</sub> = X<sub>B</sub><sup>β</sup>Y<sub>B</sub><sup>1−β</sup></b>. Los parámetros α y β indican la importancia relativa que cada agente asigna al bien X.</p>
+  <p>La dotación inicial determina con cuántas unidades empieza cada agente. Los recursos totales son la suma de las dotaciones de ambos. La Caja de Edgeworth representa todas las distribuciones posibles de esos recursos. En una asignación interior Pareto eficiente, las curvas de indiferencia son tangentes y las tasas marginales de sustitución coinciden.</p>
+  <p><b>Importante:</b> el simulador es didáctico. La curva verde se calcula con una regla simplificada para mostrar la condición de tangencia; no calcula un equilibrio competitivo completo ni demuestra por sí sola los teoremas. Los teoremas requieren los supuestos económicos indicados.</p>
+ </section>
+ 
+<section class="card" style="margin-top:18px;border:2px solid #3976d5">
+ <span class="pill">Ejercicio de clase · caso resuelto</span>
+ <h2>4. Simulación a partir de un problema económico</h2>
+ <p>Considera una economía de intercambio con dos agentes y dos bienes. Las preferencias y dotaciones iniciales son:</p>
+ <div class="theorems" style="margin-top:10px">
+  <div class="agent">
+   <strong>Agente A</strong>
+   <p style="font-size:19px;margin:6px 0">U<sub>A</sub> = X<sub>1</sub><sup>¼</sup> X<sub>2</sub><sup>¾</sup></p>
+   <p>W<sub>A</sub> = (200, 600)</p>
+  </div>
+  <div class="agent">
+   <strong>Agente B</strong>
+   <p style="font-size:19px;margin:6px 0">U<sub>B</sub> = X<sub>1</sub><sup>⅓</sup> X<sub>2</sub><sup>⅔</sup></p>
+   <p>W<sub>B</sub> = (100, 200)</p>
+  </div>
+ </div>
+ <h3>Solución explicada</h3>
+ <p><b>Paso 1. Recursos totales.</b> Se suman las dotaciones de los dos agentes:</p>
+ <p>X<sub>1</sub><sup>T</sup> = 200 + 100 = <b>300</b>; &nbsp; X<sub>2</sub><sup>T</sup> = 600 + 200 = <b>800</b>.</p>
+ <p><b>Paso 2. Precios e ingresos.</b> Tomamos el bien 2 como numerario, es decir, P<sub>2</sub> = 1. Al igualar la demanda agregada del bien 1 con las 300 unidades disponibles, se obtiene P<sub>1</sub> = 1. Por tanto, los precios de equilibrio son:</p>
+ <p><b>(P<sub>1</sub>, P<sub>2</sub>) = (1, 1)</b>.</p>
+ <p>Los ingresos de cada agente son el valor de su dotación: m<sub>A</sub> = 200(1) + 600(1) = <b>800</b>; m<sub>B</sub> = 100(1) + 200(1) = <b>300</b>.</p>
+ <p><b>Paso 3. Demandas Cobb-Douglas.</b> Cada consumidor destina a cada bien la proporción indicada por su exponente:</p>
+ <ul>
+  <li>A: X<sub>1A</sub> = ¼(800)/1 = <b>200</b>; X<sub>2A</sub> = ¾(800)/1 = <b>600</b>.</li>
+  <li>B: X<sub>1B</sub> = ⅓(300)/1 = <b>100</b>; X<sub>2B</sub> = ⅔(300)/1 = <b>200</b>.</li>
+ </ul>
+ <p><b>Paso 4. Verificación de mercados.</b> 200 + 100 = 300 unidades del bien 1; 600 + 200 = 800 unidades del bien 2. Se utilizan exactamente todos los recursos disponibles.</p>
+ <div class="metrics" style="margin-top:14px">
+  <div class="metric"><small>Precio P₁</small><b>1</b></div>
+  <div class="metric"><small>Precio P₂</small><b>1</b></div>
+  <div class="metric"><small>Equilibrio</small><b style="font-size:16px;color:#23866a">Verificado</b></div>
+ </div>
+ <h3>¿Qué muestra el gráfico para este ejercicio?</h3>
+ <svg viewBox="0 0 660 420" role="img" aria-label="Caja de Edgeworth del ejercicio resuelto">
+  <rect x="70" y="35" width="520" height="320" fill="#fbfcff" stroke="#35445e" stroke-width="2"/>
+  <path d="M70 35V355H590" fill="none" stroke="#dce2ee"/>
+  <path d="M70 355L590 35" stroke="#23866a" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>
+  <line x1="416.7" y1="35" x2="416.7" y2="355" stroke="#3976d5" stroke-width="2" stroke-dasharray="4 5"/>
+  <line x1="70" y1="115" x2="590" y2="115" stroke="#3976d5" stroke-width="2" stroke-dasharray="4 5"/>
+  <circle cx="416.7" cy="115" r="8" fill="#3976d5" stroke="white" stroke-width="3"/>
+  <text x="428" y="103" font-size="13" fill="#3976d5" font-weight="700">Dotación inicial = equilibrio</text>
+  <text x="70" y="22" font-size="12" fill="#53617a">Origen de A</text>
+  <text x="590" y="22" text-anchor="end" font-size="12" fill="#53617a">Origen de B</text>
+  <text x="70" y="380" font-size="12" fill="#53617a">0</text>
+  <text x="590" y="380" text-anchor="end" font-size="12" fill="#53617a">300 unidades de X₁</text>
+  <text x="58" y="355" text-anchor="end" font-size="12" fill="#53617a">0</text>
+  <text x="58" y="43" text-anchor="end" font-size="12" fill="#53617a">800 de X₂</text>
+  <text x="80" y="340" font-size="11" fill="#23866a">Curva de contrato (esquemática)</text>
+ </svg>
+ <div class="note"><b>Interpretación:</b> en este ejemplo, la dotación inicial ya coincide con las demandas a los precios de equilibrio. No hace falta intercambio: ambos agentes eligen exactamente la canasta que poseen inicialmente.</div>
+ <h3>Relación con los Teoremas del Bienestar</h3>
+ <p><b>Primer teorema:</b> el equilibrio competitivo encontrado es Pareto eficiente, bajo los supuestos del modelo. En este caso, además, las tasas marginales de sustitución coinciden: para A, (¼/¾)(600/200) = 1; para B, (⅓/⅔)(200/100) = 1.</p>
+ <p><b>Segundo teorema:</b> explica que, bajo supuestos adicionales como preferencias convexas, otras asignaciones eficientes podrían alcanzarse mediante una redistribución inicial adecuada de las dotaciones y después dejando operar al mercado competitivo. Este ejemplo ilustra un equilibrio concreto, no todas las posibles redistribuciones.</p>
+</section>
+
+ <footer>Simulador educativo de microeconomía · Puedes modificar los controles para experimentar.</footer>
+</main>
+<script>
+const ids=['alpha','ax','ay','beta','efficientPos','totalX','totalY'];
+const $=id=>document.getElementById(id);
+function num(id){return parseFloat($(id).value)}
+function fmt(v){return Number(v).toFixed(1).replace('.0','')}
+function update(){
+ const a=num('alpha'), ax=num('ax'), ay=num('ay'), b=num('beta'), tx=num('totalX'), ty=num('totalY');
+ const safeAx=Math.min(ax,tx), safeAy=Math.min(ay,ty);
+ const bx=tx-safeAx, by=ty-safeAy;
+ $('ax').max=tx; $('ay').max=ty;
+ if(num('ax')>tx)$('ax').value=tx;
+ if(num('ay')>ty)$('ay').value=ty;
+ $('alphaVal').textContent=a.toFixed(2);$('betaVal').textContent=b.toFixed(2);
+ $('axVal').textContent=fmt(safeAx);$('ayVal').textContent=fmt(safeAy);
+ $('totalXVal').textContent=fmt(tx);$('totalYVal').textContent=fmt(ty);
+ $('mx').textContent=fmt(tx);$('my').textContent=fmt(ty);
+ $('mb').textContent='('+fmt(bx)+', '+fmt(by)+')';
+ const left=65,top=35,w=540,h=390;
+ const X=x=>left+w*x/tx, Y=y=>top+h-h*y/ty;
+ const px=X(safeAx),py=Y(safeAy);
+ // Contract curve: MRS_A = MRS_B for Cobb-Douglas preferences.
+ const k=(a/(1-a))/(b/(1-b));
+ let contract='';
+ for(let i=1;i<=160;i++){
+  const xa=tx*i/161, xb=tx-xa;
+  const ya=(xa*ty)/(k*xb+xa);
+  contract+=(contract?'L':'M')+X(xa).toFixed(1)+','+Y(ya).toFixed(1);
+ }
+ // Indifference curves through each agent's current endowment.
+ const ua=Math.pow(Math.max(safeAx,.01),a)*Math.pow(Math.max(safeAy,.01),1-a);
+ const ub=Math.pow(Math.max(bx,.01),b)*Math.pow(Math.max(by,.01),1-b);
+ let curveA='',curveB='';
+ for(let i=1;i<=160;i++){
+  const xa=tx*i/160, xb=tx-xa;
+  const ya=Math.pow(ua/Math.pow(xa,a),1/(1-a));
+  if(ya>=0&&ya<=ty)curveA+=(curveA?'L':'M')+X(xa).toFixed(1)+','+Y(ya).toFixed(1);
+  const yb=Math.pow(ub/Math.pow(Math.max(xb,.01),b),1/(1-b));
+  const yA=ty-yb;
+  if(yA>=0&&yA<=ty)curveB+=(curveB?'L':'M')+X(xa).toFixed(1)+','+Y(yA).toFixed(1);
+ }
+ $('plot').innerHTML=`
+ <path d="${contract}" fill="none" stroke="#23866a" stroke-width="3" stroke-dasharray="7 5"/>
+ <path d="${curveA}" fill="none" stroke="#3976d5" stroke-width="2.5"/>
+ <path d="${curveB}" fill="none" stroke="#e47b66" stroke-width="2.5"/>
+ <line x1="${px}" y1="${top}" x2="${px}" y2="${top+h}" stroke="#3976d5" stroke-opacity=".22" stroke-dasharray="4 5"/>
+ <line x1="${left}" y1="${py}" x2="${left+w}" y2="${py}" stroke="#3976d5" stroke-opacity=".22" stroke-dasharray="4 5"/>
+ <circle id="endowmentHandle" cx="${px}" cy="${py}" r="10" fill="#243047" stroke="white" stroke-width="3" style="cursor:grab"/>
+ <text x="${Math.min(px+12,left+w-130)}" y="${Math.max(py-13,top+18)}" font-size="12" font-weight="700" fill="#243047">Dotación inicial (arrastra)</text>
+ <text x="${left+8}" y="${top+17}" font-size="11" fill="#3976d5">Indiferencia A</text>
+ <text x="${left+w-8}" y="${top+h-28}" text-anchor="end" font-size="11" fill="#e47b66">Indiferencia B</text>
+ <text x="${left+12}" y="${top+h-12}" font-size="11" fill="#23866a">Curva de contrato</text>
+ <text x="${left}" y="20" font-size="12" fill="#53617a">Y de A</text>
+ <text x="${left+w}" y="20" text-anchor="end" font-size="12" fill="#53617a">Origen de B</text>
+ <text x="${left}" y="${top+h+27}" font-size="12" fill="#53617a">0</text>
+ <text x="${left+w}" y="${top+h+27}" text-anchor="end" font-size="12" fill="#53617a">${fmt(tx)} X de A</text>
+ <text x="${left-10}" y="${top+h}" text-anchor="end" font-size="11" fill="#53617a">0</text>
+ <text x="${left-10}" y="${top+8}" text-anchor="end" font-size="11" fill="#53617a">${fmt(ty)}</text>`;
+ $('description').textContent=`A inicia con (${fmt(safeAx)} de X, ${fmt(safeAy)} de Y) y B con (${fmt(bx)} de X, ${fmt(by)} de Y). Las curvas azul y naranja son las curvas de indiferencia que pasan por las dotaciones actuales de A y B; al mover la dotación o cambiar α y β, ambas se recalculan. La curva verde punteada muestra los puntos interiores donde MRS_A = MRS_B.`;
+}
+ids.forEach(id=>$(id).addEventListener('input',update));
+let dragging=false;
+const svg=document.getElementById('edgeworth');
+svg.addEventListener('pointerdown',e=>{
+ if(e.target && e.target.id==='endowmentHandle'){dragging=true;svg.setPointerCapture(e.pointerId);e.preventDefault();}
+});
+svg.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+ const r=svg.getBoundingClientRect();
+ const sx=(e.clientX-r.left)/r.width*660, sy=(e.clientY-r.top)/r.height*500;
+ const tx=num('totalX'),ty=num('totalY');
+ const x=Math.max(0,Math.min(tx,(sx-65)/540*tx));
+ const y=Math.max(0,Math.min(ty,(425-sy)/390*ty));
+ $('ax').value=x;$('ay').value=y;update();
+});
+svg.addEventListener('pointerup',()=>dragging=false);
+svg.addEventListener('pointercancel',()=>dragging=false);
+$('reset').addEventListener('click',()=>{const defaults={alpha:.6,ax:6,ay:3,beta:.4,efficientPos:6,totalX:10,totalY:10};for(const [k,v] of Object.entries(defaults))$(k).value=v;update()});
+update();
+</script>
+</body>
+</html>
